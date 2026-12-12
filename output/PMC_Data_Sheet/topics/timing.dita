@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-timing">
+<title>6. Timing</title>
+<body>
+<p>Figure C illustrates the order in which control signals change during a transition from Active mode into Sleep, then Deep Sleep, and back to Active on a wake event. The controller holds RESET_N high throughout, asserts SLEEP_N before removing CLK_EN, and waits for PG to remain high before any regulator is changed.</p>
+<p><fig id="fig-Figure_C_Signal_timing_during_mode_trans"><title>Figure C. Signal timing during mode transitions (not to scale)</title><image href="../images/Figure_C_Signal_timing_during_mode_transitions_not_to_scale.png"/></fig></p>
+<table frame="all" id="tbl-07"><title>Table 7. Timing parameters</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>t_SLP_SETUP</entry><entry>Time from SLEEP_N assertion to CLK_EN deassertion</entry><entry>10</entry><entry>µs</entry></row><row><entry>t_CLK_HOLD</entry><entry>Minimum time CLK_EN remains low in Sleep</entry><entry>300</entry><entry>ms</entry></row><row><entry>t_PG_STABLE</entry><entry>Time PG must remain high before a rail change</entry><entry>5</entry><entry>ms</entry></row><row><entry>t_SAVE</entry><entry>Time SAVE_BUSY is high during session save</entry><entry>4</entry><entry>s</entry></row><row><entry>t_WAKE_IRQ</entry><entry>Minimum WAKE_IRQ pulse width to be recognised</entry><entry>100</entry><entry>µs</entry></row><row><entry>t_RESET_REL</entry><entry>Delay from PG high to RESET_N release</entry><entry>2</entry><entry>ms</entry></row></tbody></tgroup></table>
+</body>
+</topic>

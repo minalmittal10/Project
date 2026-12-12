@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-introduction">
+<title>1. Introduction</title>
+<body>
+<p>The Power Management Controller (PMC) coordinates the supply rails, clocks and reset lines of the device so that each subsystem runs only when it is needed. It monitors system load and user activity, selects one of five power modes, and sequences the enable and disable signals that move the device between those modes.</p>
+<p>This data sheet defines the features of the controller, the power modes it supports, the signals it uses to communicate with the rest of the system, and the electrical and timing limits that a design must respect. Each table lists a term, its description, its value and its unit so that values can be checked directly against a design or test specification.</p>
+</body>
+</topic>

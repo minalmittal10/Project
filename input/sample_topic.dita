@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-_123">
+
+<title></title>
+<body>
+<table frame='all' id='id-234'>
+<title></title>
+<tgroup cols='7'>
+<colspec colname='c1' colnum='1' align='left' colwidth='17*' />
+<colspec colname='c2' colnum='2' align='left' colwidth='27*' />
+<colspec colname='c3' colnum='3' align='left' colwidth='9*' />
+<colspec colname='c4' colnum='4' align='left' colwidth='9*' />
+<colspec colname='c5' colnum='5' align='left' colwidth='9*' />
+<colspec colname='c6' colnum='6' align='left' colwidth='9*' />
+<colspec colname='c7' colnum='7' align='left' colwidth='20*' />
+<thead><row>
+<entry align="center">Symbol</entry>
+<entry align="center">Description</entry>
+<entry align="center">Min</entry>
+<entry align="center">Typ</entry>
+<entry align="center">Max</entry>
+<entry align="center">Unit</entry>
+<entry align="center">Condition</entry>
+</row></thead>
+<tbody>
+<row>
+<entry>
+
+</entry>
+<entry>
+
+</entry>
+<entry>
+—
+</entry>
+<entry>
+—
+</entry>
+<entry>
+—
+</entry>
+<entry>
+—
+</entry>
+<entry>
+—
+</entry>
+</row>
+
+</tbody></tgroup></table>
+<p><fig><title></title><image href="../images/LPSPI_slave_mode_timing_CPHA_eq_0.svg" /></fig></p>
+<p><fig><title></title><image href="../images/LPSPI_slave_mode_timing_CPHA_eq_1.svg" /></fig></p>
+</body>
+</topic>

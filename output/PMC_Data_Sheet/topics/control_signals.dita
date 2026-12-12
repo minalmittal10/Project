@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-control_signals">
+<title>5.1 Control Signals</title>
+<body>
+<table frame="all" id="tbl-04"><title>Table 4. Control signal descriptions</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>PWR_MODE[2:0]</entry><entry>Three-bit code identifying the current power mode</entry><entry>0 to 4</entry><entry>code</entry></row><row><entry>CLK_EN</entry><entry>Enables the processor clock tree when high</entry><entry>1</entry><entry>logic</entry></row><row><entry>RESET_N</entry><entry>System reset, active low</entry><entry>0</entry><entry>logic</entry></row><row><entry>SLEEP_N</entry><entry>Asserted low to place the core domain in Sleep</entry><entry>0</entry><entry>logic</entry></row><row><entry>DEEP_SLEEP_N</entry><entry>Asserted low to remove power from the core domain</entry><entry>0</entry><entry>logic</entry></row><row><entry>LOAD_FLAG</entry><entry>High when CPU load exceeds the boost threshold</entry><entry>1</entry><entry>logic</entry></row><row><entry>THERM_ALERT</entry><entry>Asserted when junction temperature exceeds the limit</entry><entry>1</entry><entry>logic</entry></row></tbody></tgroup></table>
+</body>
+</topic>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-thermal_throttling">
+<title>8.1 Thermal Throttling</title>
+<body>
+<p>If the junction temperature reaches the throttling limit, the controller reduces the processor clock by a fixed step and asserts THERM_ALERT. The clock is restored when the junction temperature falls below the release point. Throttling does not change PWR_MODE[2:0].</p>
+<table frame="all" id="tbl-10"><title>Table 10. Thermal throttling parameters</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>T_RELEASE</entry><entry>Junction temperature at which throttling is released</entry><entry>75</entry><entry>°C</entry></row><row><entry>THROTTLE_STEP</entry><entry>Clock reduction applied during throttling</entry><entry>25</entry><entry>%</entry></row></tbody></tgroup></table>
+</body>
+</topic>

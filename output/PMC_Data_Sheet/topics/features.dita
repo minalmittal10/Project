@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-features">
+<title>2. Features</title>
+<body>
+<ul><li>Five power modes: Active, Balanced, Eco, Sleep and Deep Sleep.</li><li>Automatic mode selection from processor load and idle time.</li><li>Independent power domains for core logic, RAM, I/O and radio.</li><li>RAM retention in Sleep mode for resume in under half a second.</li><li>Session save and restore to flash storage for Deep Sleep.</li><li>Programmable idle timers and load thresholds through configuration registers.</li><li>Wake sources from button, timer, network and external interrupt.</li><li>Thermal monitoring with automatic clock reduction at the junction limit.</li></ul>
+</body>
+</topic>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>Power Mode Validation Report - Power Management Controller Data Sheet</title><style>
+body{font-family:Arial,Helvetica,sans-serif;margin:2em auto;max-width:90em;color:#222;line-height:1.4;padding:0 1em;font-size:14px}
+h1{font-size:1.6em;margin:.2em 0}
+h2{font-size:1.2em;margin:1.2em 0 .4em}
+.meta{background:#f5f7fa;border:1px solid #d5dce6;padding:.8em 1.2em;margin-bottom:1.5em}
+.meta p{margin:.3em 0}
+.summary table{border-collapse:collapse;margin:.5em 0}
+.summary th,.summary td{border:1px solid #888;padding:.3em .6em;text-align:left}
+.summary th{background:#e9eef5}
+table.findings{border-collapse:collapse;width:100%;font-size:.85em;margin-top:.5em}
+table.findings th,table.findings td{border:1px solid #888;padding:.35em .45em;text-align:left;vertical-align:top}
+table.findings th{background:#e9eef5}
+mark{background:#ffd7d7;color:#7a0000;font-weight:bold;padding:0 .1em}
+.num{text-align:center}
+.type-inc{color:#9a2a00}
+.type-unexp{color:#5a2a8a}
+.type-var{color:#0a5a7a}
+ul.notes li{margin:.3em 0}
+</style></head><body>
+<h1>Power Mode Validation Report</h1>
+
+<div class="meta">
+<p><strong>Source document:</strong> Power Management Controller Data Sheet, Revision 1.0 (output\PMC_Data_Sheet\html\document.html)</p>
+<p><strong>Authoritative reference:</strong> Confluence page "MCU Power Modes: Names, Conventions and Descriptions" (page ID 2293761), https://minalmittal10.atlassian.net/wiki/x/AQAj</p>
+<p><strong>Approved power mode names (from Confluence):</strong> Run, Sleep, LPRun, LPSleep, Stop, LPStop, Standby, Shutdown. Confluence maps <em>Active</em> to <em>Run</em> as an alias. Confluence states that <em>Deep Sleep</em> is not a separate mode and that the real mode name (Stop or Standby) should be written instead.</p>
+<p><strong>Scope:</strong> All power mode references in headings, body text, list items, tables (including identifiers and descriptions), and figures (figure images were read and checked). Source text is reproduced as it appears in the document; no content was modified.</p>
+</div>
+
+<h2>Summary</h2>
+<div class="summary">
+<table>
+<tr><th>Discrepancy type</th><th>Occurrences</th></tr>
+<tr><td>Incorrect Power Mode Name</td><td>DEEP_SLEEP_N and all "Deep Sleep" occurrences (see table)</td></tr>
+<tr><td>Unexpected Power Mode</td><td>Balanced, Eco, Automatic (see table)</td></tr>
+<tr><td>Variant Usage</td><td>Active (alias for Run) and identifiers IDD_ACTIVE, IDD_DEEP</td></tr>
+<tr><td>Total reported occurrences</td><td>49</td></tr>
+</table>
+<p>Occurrences of <em>Sleep</em> (including SLEEP_N) match the approved name and are not reported.</p>
+</div>
+
+<h2>Findings</h2>
+<table class="findings">
+<thead>
+<tr>
+<th>#</th><th>Section</th><th>Section title</th><th>Location</th><th>Highlighted context (original text)</th><th>Discrepancy type</th><th>Incorrect mode</th><th>Approved mode</th><th>Confidence</th><th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="num">1</td><td>2</td><td>Features</td><td>List item 1</td><td>Five power modes: <mark>Active</mark>, Balanced, Eco, Sleep and Deep Sleep.</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">2</td><td>2</td><td>Features</td><td>List item 1</td><td>Five power modes: Active, <mark>Balanced</mark>, Eco, Sleep and Deep Sleep.</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm mode validity with the Confluence owner before any change.</td></tr>
+<tr><td class="num">3</td><td>2</td><td>Features</td><td>List item 1</td><td>Five power modes: Active, Balanced, <mark>Eco</mark>, Sleep and Deep Sleep.</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm mode validity with the Confluence owner before any change.</td></tr>
+<tr><td class="num">4</td><td>2</td><td>Features</td><td>List item 1</td><td>Five power modes: Active, Balanced, Eco, Sleep and <mark>Deep Sleep</mark>.</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Confluence states Deep Sleep is not a separate mode. Author must state the real mode name.</td></tr>
+<tr><td class="num">5</td><td>2</td><td>Features</td><td>List item 2</td><td><mark>Automatic</mark> mode selection from processor load and idle time.</td><td class="type-unexp">Unexpected Power Mode</td><td>Automatic</td><td>None (not defined in Confluence)</td><td>50%</td><td>Not defined in Confluence. Confirm whether this is a power mode or a selection setting; if the latter, no change is required.</td></tr>
+<tr><td class="num">6</td><td>2</td><td>Features</td><td>List item 6</td><td>Session save and restore to flash storage for <mark>Deep Sleep</mark>.</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+
+<tr><td class="num">7</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 1, term cell</td><td><mark>Active</mark> CPU clock</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">8</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 1, description cell</td><td>Maximum processor clock in <mark>Active</mark> mode</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">9</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 3, term cell</td><td><mark>Active</mark> power draw</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">10</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 4, term cell</td><td><mark>Balanced</mark> CPU clock</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">11</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 5, description cell</td><td>Typical total device power in <mark>Balanced</mark> mode</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">12</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 6, term cell</td><td><mark>Balanced</mark> power draw</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">13</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 7, term cell</td><td><mark>Eco</mark> CPU clock</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">14</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 8, term cell</td><td><mark>Eco</mark> power draw</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">15</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 8, description cell</td><td>Typical total device power in <mark>Eco</mark> mode</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">16</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 9, term cell</td><td><mark>Eco</mark> active cores</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">17</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 9, description cell</td><td>Number of cores kept powered in <mark>Eco</mark> mode</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">18</td><td>4.1</td><td>Mode Definitions</td><td>Table 2, row 11, term cell</td><td><mark>Deep Sleep</mark> power draw</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+
+<tr><td class="num">19</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 1, term cell</td><td><mark>Eco</mark> entry time</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">20</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 1, description cell</td><td>Time to complete <mark>Balanced</mark> to Eco transition</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">21</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 1, description cell</td><td>Time to complete Balanced to <mark>Eco</mark> transition</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">22</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 2, description cell</td><td>Time to complete <mark>Eco</mark> to Sleep transition</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">23</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 4, term cell</td><td><mark>Deep Sleep</mark> entry time</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+<tr><td class="num">24</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 5, term cell</td><td><mark>Deep Sleep</mark> wake latency</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+<tr><td class="num">25</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 6, term cell</td><td><mark>Idle to Eco</mark></td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">26</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 6, description cell</td><td>Idle time before <mark>Balanced</mark> changes to Eco</td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">27</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 6, description cell</td><td>Idle time before Balanced changes to <mark>Eco</mark></td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">28</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 7, description cell</td><td>Idle time before <mark>Eco</mark> changes to Sleep</td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">29</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 8, term cell</td><td>Sleep to <mark>Deep Sleep</mark></td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+<tr><td class="num">30</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 10, description cell</td><td>CPU load that raises the mode to <mark>Active</mark></td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">31</td><td>4.2</td><td>Mode Entry and Exit</td><td>Table 3, row 11, description cell</td><td>CPU load that lowers the mode from <mark>Active</mark></td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+
+<tr><td class="num">32</td><td>4.3</td><td>State Diagram</td><td>Body text, paragraph 1</td><td>wake events return the device to <mark>Active</mark> mode from any lower mode</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">33</td><td>4.3</td><td>State Diagram</td><td>Body text, paragraph 1</td><td>until the user returns to <mark>Automatic</mark></td><td class="type-unexp">Unexpected Power Mode</td><td>Automatic</td><td>None (not defined in Confluence)</td><td>50%</td><td>Not defined in Confluence. Confirm whether this is a power mode or a selection setting.</td></tr>
+<tr><td class="num">34</td><td>4.3</td><td>State Diagram</td><td>Figure C (image), top-left box</td><td><mark>Active</mark> (Performance)</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule). Figure must be regenerated.</td></tr>
+<tr><td class="num">35</td><td>4.3</td><td>State Diagram</td><td>Figure C (image), top-middle box</td><td><mark>Balanced</mark></td><td class="type-unexp">Unexpected Power Mode</td><td>Balanced</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">36</td><td>4.3</td><td>State Diagram</td><td>Figure C (image), top-right box</td><td><mark>Eco</mark></td><td class="type-unexp">Unexpected Power Mode</td><td>Eco</td><td>None (not defined in Confluence)</td><td>85%</td><td>No approved definition. Confirm with Confluence owner.</td></tr>
+<tr><td class="num">37</td><td>4.3</td><td>State Diagram</td><td>Figure C (image), bottom-left box</td><td><mark>Deep Sleep</mark> (Off)</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author. Figure must be regenerated.</td></tr>
+
+<tr><td class="num">38</td><td>5.1</td><td>Control Signals</td><td>Table 4, row 4 (DEEP_SLEEP_N), term cell</td><td><mark>DEEP_SLEEP_N</mark></td><td class="type-inc">Incorrect Power Mode Name</td><td>DEEP_SLEEP (identifier)</td><td>None (Confluence has no approved identifier for Deep Sleep)</td><td>80%</td><td>Identifier is derived from a non-approved name. Rename once the mode name is resolved; confirm signal naming with the owner.</td></tr>
+
+<tr><td class="num">39</td><td>6</td><td>Timing</td><td>Body text, paragraph 1</td><td>during a transition from <mark>Active</mark> mode into Sleep</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">40</td><td>6</td><td>Timing</td><td>Body text, paragraph 1</td><td>into Sleep, then <mark>Deep Sleep</mark>, and back to Active</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+<tr><td class="num">41</td><td>6</td><td>Timing</td><td>Body text, paragraph 1</td><td>and back to <mark>Active</mark> on a wake event</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">42</td><td>6</td><td>Timing</td><td>Figure B (image), top-left label</td><td><mark>Active</mark></td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule). Figure must be regenerated.</td></tr>
+<tr><td class="num">43</td><td>6</td><td>Timing</td><td>Figure B (image), phase label</td><td><mark>Deep Sleep</mark></td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author. Figure must be regenerated.</td></tr>
+<tr><td class="num">44</td><td>6</td><td>Timing</td><td>Figure B (image), top-right label</td><td><mark>Active</mark></td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule). Figure must be regenerated.</td></tr>
+
+<tr><td class="num">45</td><td>7</td><td>Electrical Characteristics</td><td>Table 8, row 7, term cell</td><td><mark>IDD_ACTIVE</mark></td><td class="type-var">Variant Usage</td><td>ACTIVE (identifier)</td><td>Run (identifier form not defined by Confluence)</td><td>85%</td><td>Identifier uses the alias "Active". Rename once the approved name is confirmed.</td></tr>
+<tr><td class="num">46</td><td>7</td><td>Electrical Characteristics</td><td>Table 8, row 7, description cell</td><td>Core supply current in <mark>Active</mark> mode</td><td class="type-var">Variant Usage</td><td>Active</td><td>Run</td><td>95%</td><td>Replace with "Run" (Confluence alias rule).</td></tr>
+<tr><td class="num">47</td><td>7</td><td>Electrical Characteristics</td><td>Table 8, row 9, term cell</td><td><mark>IDD_DEEP</mark></td><td class="type-var">Variant Usage</td><td>DEEP (abbreviation in identifier)</td><td>None (Confluence has no approved abbreviation for Deep Sleep)</td><td>80%</td><td>Abbreviation of a non-approved mode name. Resolve the mode name first.</td></tr>
+<tr><td class="num">48</td><td>7</td><td>Electrical Characteristics</td><td>Table 8, row 9, description cell</td><td>Core supply current in <mark>Deep Sleep</mark></td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+
+<tr><td class="num">49</td><td>9</td><td>Application Notes</td><td>List item 2</td><td>reliable <mark>Deep Sleep</mark> entry decisions</td><td class="type-inc">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not specify which applies)</td><td>90%</td><td>Replace with the real mode name once confirmed by the author.</td></tr>
+</tbody>
+</table>
+
+<h2>Notes</h2>
+<ul class="notes">
+<li>Finding numbers 7 to 9 and others that repeat the same term in different locations are reported separately, as required.</li>
+<li>The approved names come from a Confluence page that defines MCU power modes (STM32-style conventions). The source document describes a Power Management Controller with modes named Active, Balanced, Eco, Sleep and Deep Sleep. Findings are reported against the Confluence page as specified. Whether that page applies to this document is for the document owner to confirm.</li>
+<li>No corrections are applied to the source. Where Confluence does not provide an approved mode (Balanced, Eco, Automatic, and the Deep Sleep identifiers), the approved mode is shown as "None" or as the Confluence-stated options, and no name is inferred.</li>
+<li>Figure C contains a label near the "Wake Event" transition that overlaps another label and is not legible. It was not evaluated.</li>
+<li>Figure C contains a "Shutdown cmd" transition label. "Shutdown" is an approved Confluence mode name, but here it names a command, not a mode, so it was not reported.</li>
+<li>Signal names (for example SLEEP_N, PWR_MODE[2:0]) and the words "Wake", "Idle" and "Automatic mode selection" were checked. Only the items listed above were reported as mode references.</li>
+</ul>
+</body></html>

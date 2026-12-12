@@ -1,0 +1,18 @@
+# Large recordings and scratch/validation output
+*.mp4
+tmp_validate/
+output1/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Claude Code local settings (may contain personal config)
+.claude/settings.local.json
+
+# OS / editor
+Thumbs.db
+.DS_Store
+~$*

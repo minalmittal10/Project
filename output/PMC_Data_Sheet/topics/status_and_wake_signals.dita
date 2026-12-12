@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-status_and_wake_signals">
+<title>5.2 Status and Wake Signals</title>
+<body>
+<table frame="all" id="tbl-05"><title>Table 5. Status and wake signal descriptions</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>PG</entry><entry>Power good; high when all regulators are in regulation</entry><entry>1</entry><entry>logic</entry></row><row><entry>WAKE_IRQ</entry><entry>External wake interrupt from button, timer or radio</entry><entry>1</entry><entry>logic</entry></row><row><entry>WAKE_SRC[1:0]</entry><entry>Identifies the source of the most recent wake event</entry><entry>0 to 3</entry><entry>code</entry></row><row><entry>SAVE_BUSY</entry><entry>High while session data is being written to flash</entry><entry>1</entry><entry>logic</entry></row><row><entry>VBAT_SENSE</entry><entry>Analogue input for battery voltage measurement</entry><entry>3.0 to 4.2</entry><entry>V</entry></row></tbody></tgroup></table>
+</body>
+</topic>

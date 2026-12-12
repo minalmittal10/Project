@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Power Mode Validation Report - PMC Data Sheet Rev 1.0</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f2328; font-size: 14px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  h2 { font-size: 17px; margin-top: 28px; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; }
+  .meta td { padding: 3px 12px 3px 0; vertical-align: top; }
+  table.report { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  table.report th, table.report td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.report th { background: #f6f8fa; font-weight: 600; }
+  table.report tr:nth-child(even) td { background: #fbfcfd; }
+  mark.bad { background: #ffd8a8; color: #7a2e00; font-weight: 600; padding: 0 2px; border-radius: 2px; }
+  .ctx { font-family: Consolas, monospace; font-size: 12.5px; }
+  .cat-variant { color: #854d0e; font-weight: 600; }
+  .cat-incorrect { color: #b91c1c; font-weight: 600; }
+  .cat-unexpected { color: #1d4ed8; font-weight: 600; }
+  .summary td { padding: 3px 14px 3px 0; }
+  .note { background: #f6f8fa; border-left: 4px solid #6e7781; padding: 8px 12px; margin-top: 8px; }
+  code { font-family: Consolas, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<h1>Power Mode Validation Report</h1>
+<table class="meta">
+  <tr><td><strong>Source document</strong></td><td>Power Management Controller Data Sheet, Revision 1.0 (<code>output\PMC_Data_Sheet\pdf\document.pdf</code>, 9 pages)</td></tr>
+  <tr><td><strong>Approved reference</strong></td><td>MCU Power Modes: Names, Conventions and Descriptions (Confluence page ID 2293761), <a href="https://minalmittal10.atlassian.net/wiki/x/AQAj">https://minalmittal10.atlassian.net/wiki/x/AQAj</a>, version 1</td></tr>
+  <tr><td><strong>Approved power modes</strong></td><td>Run, Sleep, LPRun, LPSleep, Stop (Stop 0, Stop 1, Stop 2), LPStop, Standby, Shutdown</td></tr>
+  <tr><td><strong>Non-approved terms (per Confluence)</strong></td><td>Active (alias for Run), Deep Sleep (not a separate mode; write as Stop or Standby)</td></tr>
+</table>
+
+<h2>Summary</h2>
+<table class="summary">
+  <tr><td>Total discrepancy occurrences</td><td><strong>40</strong></td></tr>
+  <tr><td>Variant Usage (Active)</td><td>11</td></tr>
+  <tr><td>Incorrect Power Mode Name (Deep Sleep)</td><td>11</td></tr>
+  <tr><td>Unexpected Power Mode (Balanced, Eco)</td><td>18</td></tr>
+  <tr><td>Occurrences matching an approved name (Sleep)</td><td>Not flagged</td></tr>
+</table>
+<div class="note">
+  <strong>Scope limits:</strong> Figures A, B and C (pages 3, 5 and 7) are images and were not validated, so any mode labels inside them are unchecked. Text was extracted with pypdf; wording shown in the excerpts is the extracted text and may differ slightly from the rendered layout. Items marked with a confidence below 70% are identifiers (signal or register names), not mode names in prose, and need reviewer judgement.
+</div>
+
+<h2>Discrepancy Details</h2>
+<table class="report">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Section</th>
+      <th>Section title</th>
+      <th>Page</th>
+      <th>Context (original text, incorrect term highlighted)</th>
+      <th>Category</th>
+      <th>Incorrect mode</th>
+      <th>Approved mode</th>
+      <th>Confidence</th>
+      <th>Recommendation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- 2. Features -->
+    <tr><td>1</td><td>2</td><td>Features</td><td>2</td><td class="ctx">Five power modes: <mark class="bad">Active</mark>, Balanced, Eco, Sleep and Deep Sleep.</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>. Confluence states Active is an alias for Run and that Run should be used in all documentation.</td></tr>
+    <tr><td>2</td><td>2</td><td>Features</td><td>2</td><td class="ctx">Five power modes: Active, <mark class="bad">Balanced</mark>, Eco, Sleep and Deep Sleep.</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source. If the mode is valid, add it to the Confluence page before the document is changed.</td></tr>
+    <tr><td>3</td><td>2</td><td>Features</td><td>2</td><td class="ctx">Five power modes: Active, Balanced, <mark class="bad">Eco</mark>, Sleep and Deep Sleep.</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source. If the mode is valid, add it to the Confluence page before the document is changed.</td></tr>
+    <tr><td>4</td><td>2</td><td>Features</td><td>2</td><td class="ctx">Five power modes: Active, Balanced, Eco, Sleep and <mark class="bad">Deep Sleep</mark>.</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name from the device reference manual (Stop or Standby). Confluence states Deep Sleep is not a separate mode. The approved source does not say which of the two is correct here, so the author must choose.</td></tr>
+    <tr><td>5</td><td>2</td><td>Features</td><td>2</td><td class="ctx">Session save and restore to flash storage for <mark class="bad">Deep Sleep</mark>.</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual. The approved source does not say which one applies.</td></tr>
+
+    <!-- 4.1 Mode Definitions (Table 2) -->
+    <tr><td>6</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Active</mark> CPU clock Maximum processor clock in Active mode 3.2 GHz</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace the term with <code>Run</code>.</td></tr>
+    <tr><td>7</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx">Active CPU clock Maximum processor clock in <mark class="bad">Active</mark> mode 3.2 GHz</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+    <tr><td>8</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Active</mark> power draw Typical total device power at full load 15 W</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace the term with <code>Run</code>.</td></tr>
+    <tr><td>9</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Balanced</mark> CPU clock Default operating clock for everyday tasks 2.4 GHz</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>10</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Balanced</mark> power draw Typical total device power in Balanced mode 8 W</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>11</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx">Balanced power draw Typical total device power in <mark class="bad">Balanced</mark> mode 8 W</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>12</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Eco</mark> CPU clock Reduced clock for light workloads 1.6 GHz</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>13</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx"><mark class="bad">Eco</mark> power draw Typical total device power in Eco mode 4 W</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>14</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>3</td><td class="ctx">Eco power draw Typical total device power in <mark class="bad">Eco</mark> mode 4 W</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>15</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>4</td><td class="ctx"><mark class="bad">Eco</mark> active cores Number of cores kept powered in Eco mode 4 count</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>16</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>4</td><td class="ctx">Eco active cores Number of cores kept powered in <mark class="bad">Eco</mark> mode 4 count</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>17</td><td>4.1</td><td>Mode Definitions (Table 2)</td><td>4</td><td class="ctx"><mark class="bad">Deep Sleep</mark> power draw Power with session saved to flash storage 0.05 W</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+
+    <!-- 4.2 Mode Entry and Exit (Table 3) -->
+    <tr><td>18</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx"><mark class="bad">Eco</mark> entry time Time to complete Balanced to Eco transition 300 ms</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>19</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Eco entry time Time to complete Balanced to <mark class="bad">Eco</mark> transition 300 ms</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>20</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Eco entry time Time to complete <mark class="bad">Balanced</mark> to Eco transition 300 ms</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>21</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Sleep entry time Time to complete <mark class="bad">Eco</mark> to Sleep transition 500 ms</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>22</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx"><mark class="bad">Deep Sleep</mark> entry time Time to save session and remove power 4 s</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+    <tr><td>23</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx"><mark class="bad">Deep Sleep</mark> wake latency Time to reload session from flash storage 2 s</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+    <tr><td>24</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Idle to <mark class="bad">Eco</mark> Idle time before Balanced changes to Eco 5 min</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>25</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Idle to Eco Idle time before <mark class="bad">Balanced</mark> changes to Eco 5 min</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Balanced</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>26</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Idle to Eco Idle time before Balanced changes to <mark class="bad">Eco</mark> 5 min</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>27</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Idle to Sleep Idle time before <mark class="bad">Eco</mark> changes to Sleep 15 min</td><td class="cat-unexpected">Unexpected Power Mode</td><td>Eco</td><td>None defined in Confluence</td><td>80%</td><td>Verify against the device reference manual. No correction is supported by the approved source.</td></tr>
+    <tr><td>28</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Sleep to <mark class="bad">Deep Sleep</mark> Sleep duration before the session is saved 60 min</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+    <tr><td>29</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Load boost threshold CPU load that raises the mode to <mark class="bad">Active</mark> 70 %</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+    <tr><td>30</td><td>4.2</td><td>Mode Entry and Exit (Table 3)</td><td>4</td><td class="ctx">Load drop threshold CPU load that lowers the mode from <mark class="bad">Active</mark> 30 %</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+
+    <!-- 4.3 State Diagram -->
+    <tr><td>31</td><td>4.3</td><td>State Diagram</td><td>4</td><td class="ctx">Wake events return the device to <mark class="bad">Active</mark> mode from any lower mode, and a manual selection</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+
+    <!-- 5.1 Control Signals -->
+    <tr><td>32</td><td>5.1</td><td>Control Signals (Table 4)</td><td>5</td><td class="ctx"><mark class="bad">DEEP_SLEEP_N</mark> Asserted low to remove power from the core domain 0 logic</td><td class="cat-incorrect">Incorrect Power Mode Name (identifier)</td><td>Deep Sleep</td><td>Stop or Standby (identifier naming not defined in Confluence)</td><td>50%</td><td>Review manually. Confluence defines identifier naming only for mode names, not for signal names, so no rename is supported. Changing a signal name changes the interface and must be confirmed by the design owner.</td></tr>
+
+    <!-- 6 Timing -->
+    <tr><td>33</td><td>6</td><td>Timing</td><td>6</td><td class="ctx">Figure C illustrates the order in which control signals change during a transition from <mark class="bad">Active</mark> mode</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+    <tr><td>34</td><td>6</td><td>Timing</td><td>6</td><td class="ctx">into Sleep, then <mark class="bad">Deep Sleep</mark>, and back to Active on a wake event.</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+    <tr><td>35</td><td>6</td><td>Timing</td><td>6</td><td class="ctx">into Sleep, then Deep Sleep, and back to <mark class="bad">Active</mark> on a wake event.</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+
+    <!-- 7 Electrical Characteristics -->
+    <tr><td>36</td><td>7</td><td>Electrical Characteristics (Table 8)</td><td>8</td><td class="ctx"><mark class="bad">IDD_ACTIVE</mark> Core supply current in Active mode 8.3 A</td><td class="cat-variant">Variant Usage (identifier)</td><td>Active</td><td>Run (identifier naming not defined in Confluence)</td><td>50%</td><td>Review manually. Confluence defines identifier naming only for mode names; it does not define <code>IDD_</code> naming, so no rename is supported.</td></tr>
+    <tr><td>37</td><td>7</td><td>Electrical Characteristics (Table 8)</td><td>8</td><td class="ctx">IDD_ACTIVE Core supply current in <mark class="bad">Active</mark> mode 8.3 A</td><td class="cat-variant">Variant Usage</td><td>Active</td><td>Run</td><td>90%</td><td>Replace with <code>Run</code>.</td></tr>
+    <tr><td>38</td><td>7</td><td>Electrical Characteristics (Table 8)</td><td>8</td><td class="ctx"><mark class="bad">IDD_DEEP</mark> Core supply current in Deep Sleep 15 uA</td><td class="cat-incorrect">Incorrect Power Mode Name (identifier)</td><td>Deep Sleep</td><td>Stop or Standby (identifier naming not defined in Confluence)</td><td>50%</td><td>Review manually. Confluence does not define <code>IDD_</code> naming, so no rename is supported.</td></tr>
+    <tr><td>39</td><td>7</td><td>Electrical Characteristics (Table 8)</td><td>8</td><td class="ctx">IDD_DEEP Core supply current in <mark class="bad">Deep Sleep</mark> 15 uA</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+
+    <!-- 9 Application Notes -->
+    <tr><td>40</td><td>9</td><td>Application Notes</td><td>9</td><td class="ctx">Keep the battery voltage sense divider accurate to within 1% for reliable <mark class="bad">Deep Sleep</mark> entry decisions.</td><td class="cat-incorrect">Incorrect Power Mode Name</td><td>Deep Sleep</td><td>Stop or Standby (Confluence does not state which applies)</td><td>90%</td><td>Replace with the specific mode name (Stop or Standby) from the device reference manual.</td></tr>
+  </tbody>
+</table>
+
+<h2>Notes on Method</h2>
+<ul>
+  <li>Approved names were taken from the Confluence page "MCU Power Modes: Names, Conventions and Descriptions". The page is generic MCU guidance, and the source document describes a Power Management Controller, so some mismatches may reflect a different device rather than an error.</li>
+  <li>No correction is proposed where the approved source gives none. Balanced and Eco have no approved definition, so their correct names cannot be determined from the source.</li>
+  <li>Sleep occurrences (for example "Sleep entry time", "Sleep wake latency", "SLEEP_N") match the approved name and were not flagged.</li>
+  <li>Excluded from validation: "Active-low" (section 5 intro, a signal property, not a mode) and the generic phrase "Eco active cores", where "active" is also a lowercase generic term (the "Eco" part is flagged in rows 15 and 16).</li>
+  <li>Source content was not modified. Only the discrepant term is highlighted in each excerpt.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-power_domain_terms">
+<title>3.1 Power Domain Terms</title>
+<body>
+<table frame="all" id="tbl-01"><title>Table 1. Power domain terms</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>VDD_CORE</entry><entry>Supply rail for processor cores and control logic</entry><entry>0.9</entry><entry>V</entry></row><row><entry>VDD_RAM</entry><entry>Retention supply for system memory</entry><entry>1.1</entry><entry>V</entry></row><row><entry>VDD_IO</entry><entry>Supply rail for external pads and interfaces</entry><entry>1.8</entry><entry>V</entry></row><row><entry>VDD_RF</entry><entry>Supply rail for the wireless radio</entry><entry>3.3</entry><entry>V</entry></row><row><entry>VBAT</entry><entry>Battery input voltage at the PMIC</entry><entry>3.7</entry><entry>V</entry></row><row><entry>PMIC_EN<sup>1</sup></entry><entry>Enable output that turns the PMIC regulators on or off</entry><entry>—</entry><entry>logic</entry></row></tbody></tgroup></table><p><sup>1</sup> PMIC is the external power management IC that supplies all four power domains.</p>
+</body>
+</topic>

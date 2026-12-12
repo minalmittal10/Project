@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-block_diagram_and_power_domains">
+<title>3. Block Diagram and Power Domains</title>
+<body>
+<p>The device is divided into four power domains. Each domain can be switched off or placed in a retention state independently of the others. The PMIC supplies every domain, and the controller decides which domains receive enable signals in each mode. Figure A shows the arrangement of the domains and the main signals associated with each one.</p>
+<p><fig id="fig-Figure_A_Power_domain_block_diagram"><title>Figure A. Power domain block diagram</title><image href="../images/Figure_A_Power_domain_block_diagram.png"/></fig></p>
+</body>
+</topic>

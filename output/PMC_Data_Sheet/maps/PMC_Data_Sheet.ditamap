@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA BookMap//EN" "bookmap.dtd">
+<bookmap id="GUID-181AB2F0-AFAE-4F1D-A593-4AA358831AA9" xml:lang="en-us">
+    <booktitle>
+        <mainbooktitle>Power Management Controller</mainbooktitle>
+        <booktitlealt>Data Sheet</booktitlealt>
+    </booktitle>
+    <frontmatter>
+        <bookabstract>
+            <shortdesc>Features, power modes, signal description, timing and electrical characteristics</shortdesc>
+            <p>Revision 1.0   |   Representative values, verify before release</p>
+        </bookabstract>
+        <booklists>
+            <toc navtitle="Contents"
+                outputclass="toc-maximum-display-level=4 toc-maximum-numbering-level=5"/>
+        </booklists>
+    </frontmatter>
+    <chapter format="dita" href="../topics/introduction.dita">
+        <topicmeta><navtitle>1. Introduction</navtitle></topicmeta>
+    </chapter>
+    <chapter format="dita" href="../topics/features.dita">
+        <topicmeta><navtitle>2. Features</navtitle></topicmeta>
+    </chapter>
+    <chapter format="dita" href="../topics/block_diagram_and_power_domains.dita">
+        <topicmeta><navtitle>3. Block Diagram and Power Domains</navtitle></topicmeta>
+        <topicref href="../topics/power_domain_terms.dita" format="dita" locktitle="no"><topicmeta><navtitle>3.1 Power Domain Terms</navtitle></topicmeta></topicref>
+    </chapter>
+    <chapter format="dita" href="../topics/power_modes.dita">
+        <topicmeta><navtitle>4. Power Modes</navtitle></topicmeta>
+        <topicref href="../topics/mode_definitions.dita" format="dita" locktitle="no"><topicmeta><navtitle>4.1 Mode Definitions</navtitle></topicmeta></topicref>
+        <topicref href="../topics/mode_entry_and_exit.dita" format="dita" locktitle="no"><topicmeta><navtitle>4.2 Mode Entry and Exit</navtitle></topicmeta></topicref>
+        <topicref href="../topics/state_diagram.dita" format="dita" locktitle="no"><topicmeta><navtitle>4.3 State Diagram</navtitle></topicmeta></topicref>
+    </chapter>
+    <chapter format="dita" href="../topics/signal_description.dita">
+        <topicmeta><navtitle>5. Signal Description</navtitle></topicmeta>
+        <topicref href="../topics/control_signals.dita" format="dita" locktitle="no"><topicmeta><navtitle>5.1 Control Signals</navtitle></topicmeta></topicref>
+        <topicref href="../topics/status_and_wake_signals.dita" format="dita" locktitle="no"><topicmeta><navtitle>5.2 Status and Wake Signals</navtitle></topicmeta></topicref>
+        <topicref href="../topics/interface_signals.dita" format="dita" locktitle="no"><topicmeta><navtitle>5.3 Interface Signals</navtitle></topicmeta></topicref>
+    </chapter>
+    <chapter format="dita" href="../topics/timing.dita">
+        <topicmeta><navtitle>6. Timing</navtitle></topicmeta>
+    </chapter>
+    <chapter format="dita" href="../topics/electrical_characteristics.dita">
+        <topicmeta><navtitle>7. Electrical Characteristics</navtitle></topicmeta>
+    </chapter>
+    <chapter format="dita" href="../topics/operating_and_environmental_limits.dita">
+        <topicmeta><navtitle>8. Operating and Environmental Limits</navtitle></topicmeta>
+        <topicref href="../topics/thermal_throttling.dita" format="dita" locktitle="no"><topicmeta><navtitle>8.1 Thermal Throttling</navtitle></topicmeta></topicref>
+    </chapter>
+    <chapter format="dita" href="../topics/application_notes.dita">
+        <topicmeta><navtitle>9. Application Notes</navtitle></topicmeta>
+        <topicref href="../topics/revision_history.dita" format="dita" locktitle="no"><topicmeta><navtitle>Revision History</navtitle></topicmeta></topicref>
+    </chapter>
+</bookmap>

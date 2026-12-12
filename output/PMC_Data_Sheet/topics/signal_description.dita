@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-signal_description">
+<title>5. Signal Description</title>
+<body>
+<p>The controller communicates with the processor, the PMIC, the radio and the system bus through the signals listed in this section. Active-low signals are indicated by the suffix _N. All logic signals use the VDD_IO level of 1.8 V.</p>
+</body>
+</topic>

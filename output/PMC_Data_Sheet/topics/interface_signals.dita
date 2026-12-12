@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-interface_signals">
+<title>5.3 Interface Signals</title>
+<body>
+<table frame="all" id="tbl-06"><title>Table 6. Interface signal descriptions</title><tgroup cols="4"><colspec colname="c1" colnum="1" align="left" colwidth="25*"/><colspec colname="c2" colnum="2" align="left" colwidth="45*"/><colspec colname="c3" colnum="3" align="left" colwidth="15*"/><colspec colname="c4" colnum="4" align="left" colwidth="15*"/><thead><row><entry align="center">Term</entry><entry align="center">Description</entry><entry align="center">Value</entry><entry align="center">Unit</entry></row></thead><tbody><row><entry>PMIC_EN</entry><entry>Enable output to the PMIC regulators</entry><entry>1</entry><entry>logic</entry></row><row><entry>I2C_SCL</entry><entry>Serial clock for PMIC and sensor configuration</entry><entry>400</entry><entry>kHz</entry></row><row><entry>I2C_SDA</entry><entry>Serial data for PMIC and sensor configuration</entry><entry>—</entry><entry>logic</entry></row><row><entry>SPI_CS_N</entry><entry>Chip select for external flash storage, active low</entry><entry>0</entry><entry>logic</entry></row></tbody></tgroup></table>
+</body>
+</topic>

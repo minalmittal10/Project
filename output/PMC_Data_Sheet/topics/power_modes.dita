@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-power_modes">
+<title>4. Power Modes</title>
+<body>
+<p>The controller uses five power modes. Each mode defines the clock frequency, the active cores, the state of each power domain and the wake latency. Modes are arranged from highest performance and highest power draw to lowest power draw and longest resume time. Figure B shows the transitions between modes.</p>
+</body>
+</topic>

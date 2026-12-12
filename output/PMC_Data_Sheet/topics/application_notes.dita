@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="id-application_notes">
+<title>9. Application Notes</title>
+<body>
+<p>The following notes summarise good practice when integrating the controller. They do not replace the design requirements in the reference schematic.</p>
+<ul><li>Connect PG to the reset supervisor so that RESET_N is not released before all rails are stable.</li><li>Keep the battery voltage sense divider accurate to within 1% for reliable Deep Sleep entry decisions.</li><li>Release wake locks in application software as soon as work is complete to permit Sleep entry.</li><li>Do not change PWR_MODE[2:0] while SAVE_BUSY is high; the controller will ignore the request.</li><li>Use the timing values in Table 7 as minimum delays when writing firmware for external peripherals.</li></ul>
+</body>
+</topic>

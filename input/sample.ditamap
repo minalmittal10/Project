@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA BookMap//EN" "bookmap.dtd">
+<bookmap id="GUID-AFC0AE55-5848-474D-90E6-FC725D5815B5" xml:lang="en-us">
+    <booktitle>
+        <mainbooktitle></mainbooktitle>
+    </booktitle>
+    <frontmatter>
+       
+       
+       <booklists>
+            <toc navtitle="Contents"
+                outputclass="toc-maximum-display-level=4 toc-maximum-numbering-level=5"/>
+        </booklists>
+    </frontmatter>
+   
+    <chapter format="dita" href="../topics/feature_comparison.dita">
+        <topicmeta>
+            <navtitle>Feature Comparison </navtitle>
+        </topicmeta>
+    </chapter>
+    <chapter format="dita" href="../topics/ratings.dita">
+        <topicmeta>
+            <navtitle>Ratings</navtitle>
+        </topicmeta>
+                    <topicref href="../topics/thermal_handling_ratings.dita" locktitle="no" />
+            <topicref href="../topics/moisture_handling_ratings.dita" locktitle="no" />
+           
+       
+    </chapter>
+    <chapter format="dita" href="../topics/general.dita" navtitle="General">
+       
+             <topicref href="../topics/ac_electrical_characteristics.dita" locktitle="no" />
+            <topicref href="../topics/nonswitching_electrical_specifications.dita" locktitle="no">
+                <topicref href="../topics/voltage_and_current_operating_requirement.dita" locktitle="no" />
+                <topicref href="../topics/hvd_lvd_and_por_operating_requirements.dita" locktitle="no">
+                 
+                </topicref>
+                <topicref href="../topics/voltage_and_current_operating_behaviors.dita" locktitle="no" />
+               
+   
+    <chapter navtitle = "Ordering Parts" format="dita" href="../topics/ordering_parts.dita">
+       
+           
+            <topicref href="../topics/determining_valid_orderable_parts.dita" locktitle="no">
+            </topicref>
+       
+        </chapter>
+   
+       
+    </chapter>
+   
+</bookmap>
