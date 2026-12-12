@@ -1,8 +1,9 @@
-import re, zipfile, hashlib
+import re, zipfile, hashlib, sys
 from pathlib import Path
 from lxml import etree
-ROOT = Path("C:/Users/Minal/Documents/Project/output/PMC_Data_Sheet")
-SRC = "C:/Users/Minal/Documents/Project/input/PMC_Data_Sheet.docx"
+# Usage: python verify.py [SOURCE.docx] [OUTPUT_ROOT]
+ROOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("C:/Users/Minal/Documents/Project/output/PMC_Data_Sheet")
+SRC = sys.argv[1] if len(sys.argv) > 1 else "C:/Users/Minal/Documents/Project/input/PMC_Data_Sheet.docx"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 z = zipfile.ZipFile(SRC)
 doc = etree.fromstring(z.read("word/document.xml"))

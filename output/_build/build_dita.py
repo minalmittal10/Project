@@ -6,6 +6,7 @@ Outputs under output/PMC_Data_Sheet/: topics/, maps/, images/, html/
 """
 import re
 import shutil
+import sys
 import uuid
 import zipfile
 from pathlib import Path
@@ -13,8 +14,9 @@ from xml.sax.saxutils import escape
 
 from lxml import etree
 
-SRC = Path("C:/Users/Minal/Documents/Project/input/PMC_Data_Sheet.docx")
-ROOT = Path("C:/Users/Minal/Documents/Project/output/PMC_Data_Sheet")
+# Usage: python build_dita.py [SOURCE.docx] [OUTPUT_ROOT]
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("C:/Users/Minal/Documents/Project/input/PMC_Data_Sheet.docx")
+ROOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("C:/Users/Minal/Documents/Project/output/PMC_Data_Sheet")
 TOPICS = ROOT / "topics"
 MAPS = ROOT / "maps"
 IMAGES = ROOT / "images"
